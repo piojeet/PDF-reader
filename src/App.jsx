@@ -70,18 +70,10 @@ function App() {
     syncDocumentDrafts({ nextFileName });
     setIsEditingDetails(false);
     setSubmissionState("Draft");
-    showStatusMessage(`Loaded ${nextFileName}.`);
   };
 
   const handleToggleNavigation = () => {
-    setIsTopNavVisible((visible) => {
-      const nextVisibility = !visible;
-      showStatusMessage(
-        nextVisibility ? "Navigation opened." : "Navigation hidden.",
-      );
-
-      return nextVisibility;
-    });
+    setIsTopNavVisible((visible) => !visible);
   };
 
   const handleStartEditingDetails = () => {
@@ -90,7 +82,6 @@ function App() {
       nextDocumentType: documentType,
     });
     setIsEditingDetails(true);
-    showStatusMessage("Document details are ready to edit.");
   };
 
   const handleCancelChanges = () => {
@@ -99,7 +90,6 @@ function App() {
       nextDocumentType: documentType,
     });
     setIsEditingDetails(false);
-    showStatusMessage("Pending document changes were discarded.");
   };
 
   const handleSaveChanges = () => {
@@ -114,7 +104,6 @@ function App() {
     setDocumentType(draftDocumentType);
     setIsEditingDetails(false);
     setSubmissionState("Draft");
-    showStatusMessage("Document changes saved.");
   };
 
   const handleSubmitDocument = () => {
@@ -132,7 +121,6 @@ function App() {
     }
 
     setSubmissionState("Submitted");
-    showStatusMessage("Document submitted successfully.");
   };
 
   const handleTopNavAction = (label) => {
@@ -162,10 +150,8 @@ function App() {
       try {
         if (document.fullscreenElement) {
           await document.exitFullscreen();
-          showStatusMessage("Exited fullscreen mode.");
         } else {
           await document.documentElement.requestFullscreen();
-          showStatusMessage("Entered fullscreen mode.");
         }
       } catch {
         showStatusMessage("Fullscreen mode could not be changed.");
@@ -392,7 +378,6 @@ function App() {
             syncDocumentDrafts({ nextFileName: file.name });
             setIsEditingDetails(false);
             setSubmissionState("Draft");
-            showStatusMessage(`Loaded ${file.name}.`);
           }}
         />
       </div>

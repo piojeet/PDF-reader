@@ -138,9 +138,6 @@ export default function PDFViewer({
   const handleResetView = () => {
     setZoom(initialZoom);
     navigateToPage(initialPage, "auto");
-    showViewerMessage(
-      `View reset to page ${initialPage} at ${formatZoomPercentage(initialZoom)}.`,
-    );
   };
 
   const handleFitToWidth = () => {
@@ -159,24 +156,16 @@ export default function PDFViewer({
     );
 
     setZoom(nextZoom);
-    showViewerMessage(`Zoom set to ${formatZoomPercentage(nextZoom)}.`);
   };
 
   const handleOpenLocalFilePicker = () => {
     fileInputRef.current?.click();
-    showViewerMessage("Choose a local PDF file to replace the current document.");
   };
 
   const handleTogglePanel = (panelName) => {
-    setActivePanel((currentPanel) => {
-      const nextPanel = currentPanel === panelName ? "" : panelName;
-
-      if (nextPanel) {
-        showViewerMessage(`${VIEWER_PANEL_TITLES[panelName]} panel opened.`);
-      }
-
-      return nextPanel;
-    });
+    setActivePanel((currentPanel) =>
+      currentPanel === panelName ? "" : panelName,
+    );
   };
 
   const handleCopyDocumentInfo = async () => {
@@ -206,14 +195,12 @@ export default function PDFViewer({
     const previousViewedPage = viewedPageHistory.at(-1);
 
     if (!previousViewedPage) {
-      showViewerMessage("No previously viewed page is available.");
       return;
     }
 
     skipHistoryRecordingRef.current = true;
     setViewedPageHistory((currentHistory) => currentHistory.slice(0, -1));
     navigateToPage(previousViewedPage);
-    showViewerMessage(`Returned to page ${previousViewedPage}.`);
   };
 
   return (
