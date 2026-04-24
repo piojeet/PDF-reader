@@ -1,0 +1,13 @@
+export { default as PaperPlusIcon } from "../../assets/icons/pdf/paper-plus.svg?react";
+export { default as CommentIcon } from "../../assets/icons/pdf/comment.svg?react";
+export { default as CopyIcon } from "../../assets/icons/pdf/copy.svg?react";
+export { default as PreviousTurnIcon } from "../../assets/icons/pdf/previous-turn.svg?react";
+export { default as PlusIcon } from "../../assets/icons/pdf/zoom-in.svg?react";
+export { default as MinusIcon } from "../../assets/icons/pdf/zoom-out.svg?react";
+export { default as SettingsIcon } from "../../assets/icons/pdf/settings.svg?react";
+export { default as DocumentIcon } from "../../assets/icons/pdf/document.svg?react";
+export { default as ThumbnailIcon } from "../../assets/icons/pdf/thumbnail.svg?react";
+export { default as PreviousIcon } from "../../assets/icons/pdf/previous-page.svg?react";
+export { default as NextIcon } from "../../assets/icons/pdf/next-page.svg?react";
+export { default as FitIcon } from "../../assets/icons/pdf/fit.svg?react";
+export { default as ResertIcon } from "../../assets/icons/pdf/reset.svg?react";

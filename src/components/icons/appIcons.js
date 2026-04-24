@@ -1,0 +1,10 @@
+export { default as MenuIcon } from "../../assets/icons/app/menu.svg?react";
+export { default as SearchIcon } from "../../assets/icons/app/search.svg?react";
+export { default as HelpIcon } from "../../assets/icons/app/help.svg?react";
+export { default as WindowIcon } from "../../assets/icons/app/window.svg?react";
+export { default as BranchIcon } from "../../assets/icons/app/branch.svg?react";
+export { default as GridIcon } from "../../assets/icons/app/calculator.svg?react";
+export { default as BellIcon } from "../../assets/icons/app/bell.svg?react";
+export { default as UserIcon } from "../../assets/icons/app/user.svg?react";
+export { default as EditIcon } from "../../assets/icons/app/edit.svg?react";
+export { default as ChevronDownIcon } from "../../assets/icons/app/chevron-down.svg?react";
